@@ -46,6 +46,16 @@ app.use(
 // Parse incoming JSON request bodies with a safe size limit
 app.use(express.json({ limit: "100kb" }));
 
+// Root endpoint (friendly response when visiting the backend URL directly)
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    ok: true,
+    service: "JobHub API",
+    status: "running",
+    health: "/api/health",
+  });
+});
+
 // Health check endpoint
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
