@@ -1,9 +1,13 @@
 import axios from "axios";
 
-// Base URL comes from client/.env (only public VITE_ variables belong in frontend)
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/$/, "");
+// Base URL comes from client/.env or Vercel environment variables (never put secrets in VITE_ variables)
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
+if (!rawApiUrl && import.meta.env.PROD) {
+  console.error(
+    "Missing VITE_API_URL environment variable. Set it in Vercel to your Render backend URL."
+  );
+}
+export const API_BASE_URL = (rawApiUrl || "http://localhost:5000").replace(/\/$/, "");
 
 const TOKEN_STORAGE_KEY = "jobhub_token";
 
@@ -38,13 +42,13 @@ export function setUnauthorizedHandler(handler) {
   unauthorizedHandler = handler;
 }
 
-// Shared Axios instance for all API requests
+// Shared Axios instance for all API requests (45s timeout accommodates Render free-tier cold starts)
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 15000,
+  timeout: 45000,
 });
 
 // Request interceptor: attach JWT Bearer token automatically when present

@@ -4,10 +4,17 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const jwtSecret = process.env.JWT_SECRET?.trim() || "";
+const databaseUrl = process.env.DATABASE_URL?.trim() || "";
+
+if (!databaseUrl) {
+  throw new Error(
+    "Missing DATABASE_URL in environment variables. Please configure your Neon PostgreSQL connection string."
+  );
+}
 
 if (!jwtSecret || jwtSecret.length < 32) {
   throw new Error(
-    "Missing or weak JWT_SECRET in server/.env. Please set a secret of at least 32 characters."
+    "Missing or weak JWT_SECRET in environment variables. Please set a secret of at least 32 characters."
   );
 }
 

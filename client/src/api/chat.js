@@ -10,13 +10,13 @@ export async function getChatStatusApi() {
 
 /**
  * POST /api/chat — Sends a message and session history to the backend OpenRouter proxy.
- * Uses a 30s timeout because LLM completions may take longer than standard DB queries.
+ * Uses a 60s timeout to handle both Render free-tier cold starts and LLM completion time.
  */
 export async function sendChatMessageApi(message, history = []) {
   const { data } = await apiClient.post(
     "/api/chat",
     { message, history },
-    { timeout: 30000 }
+    { timeout: 60000 }
   );
   return data;
 }

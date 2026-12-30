@@ -4,6 +4,9 @@
   "description": "Backend API for JobHub – AI Powered Job Portal",
   "type": "module",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js"

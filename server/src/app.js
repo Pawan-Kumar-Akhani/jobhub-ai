@@ -10,6 +10,9 @@ import { notFoundHandler, errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
+// Trust first reverse proxy (required on Render so req.ip reflects the real client IP)
+app.set("trust proxy", 1);
+
 // Hide framework signature header
 app.disable("x-powered-by");
 
@@ -34,6 +37,8 @@ app.use(
       corsError.statusCode = 403;
       return callback(corsError);
     },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
   })
 );
